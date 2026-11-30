@@ -1,0 +1,179 @@
+# Endstone Mines — налаштування шахти
+
+# Стара шахта з поверхів (лише щоб /mine rebuild знайшов її місце).
+size = 20
+# Радіус спірального тунелю: від осі до середини тунелю, у блоках.
+tunnel_radius = 11
+# Скільки блоків ставити за один крок планувальника (2 кроки на секунду).
+batch = 1500
+# Скільки руд повертати за одну секунду, якщо їх назбиралось багато.
+respawn_batch = 40
+npc_type = "minecraft:npc"
+wall = "minecraft:deepslate_bricks"
+filler = "minecraft:stone"
+light = "minecraft:sea_lantern"
+
+[database]
+file = "mines.db"
+
+[messages]
+prefix = "§8[§6Шахта§8]§r "
+
+# Зони тунелю зверху вниз. quota і cost — умова, щоб відкрити наступну зону.
+# Остання зона нижче нікуди не відкриває: quota і cost у неї 0.
+# density * 4 — скільки блоків руди тримає зона (або задайте ores = число напряму).
+# Руда з'являється у випадкових місцях на стінах, підлозі й стелі своєї зони.
+
+[[floors]]
+id = "coal"
+name = "Вугілля"
+ore = "minecraft:coal_ore"
+drop = "minecraft:coal"
+drop_name = "вугілля"
+density = 35
+respawn_seconds = 300
+pvp = false
+quota = 128
+cost_currency = "iron"
+cost_amount = 64
+pickaxe = "minecraft:wooden_pickaxe"
+
+[[floors]]
+id = "copper"
+name = "Мідь"
+ore = "minecraft:copper_ore"
+drop = "minecraft:raw_copper"
+drop_name = "міді"
+density = 28
+respawn_seconds = 300
+pvp = false
+quota = 96
+cost_currency = "iron"
+cost_amount = 128
+pickaxe = "minecraft:stone_pickaxe"
+
+[[floors]]
+id = "iron"
+name = "Залізо"
+ore = "minecraft:iron_ore"
+drop = "minecraft:raw_iron"
+drop_name = "залізної руди"
+density = 18
+respawn_seconds = 300
+pvp = true
+quota = 64
+cost_currency = "gold"
+cost_amount = 32
+pickaxe = "minecraft:iron_pickaxe"
+
+[[floors]]
+id = "gold"
+name = "Золото"
+ore = "minecraft:gold_ore"
+drop = "minecraft:raw_gold"
+drop_name = "золотої руди"
+density = 10
+respawn_seconds = 300
+pvp = true
+quota = 48
+cost_currency = "gold"
+cost_amount = 64
+pickaxe = "minecraft:golden_pickaxe"
+
+[[floors]]
+id = "redstone"
+name = "Редстоун"
+ore = "minecraft:redstone_ore"
+drop = "minecraft:redstone"
+drop_name = "редстоуну"
+density = 10
+respawn_seconds = 300
+pvp = true
+quota = 64
+cost_currency = "diamond"
+cost_amount = 16
+pickaxe = "minecraft:diamond_pickaxe"
+
+[[floors]]
+id = "emerald"
+name = "Смарагд"
+ore = "minecraft:emerald_ore"
+drop = "minecraft:emerald"
+drop_name = "смарагдів"
+density = 5
+respawn_seconds = 300
+pvp = true
+quota = 24
+cost_currency = "diamond"
+cost_amount = 32
+pickaxe = "minecraft:diamond_pickaxe"
+
+[[floors]]
+id = "diamond"
+name = "Діаманти"
+ore = "minecraft:diamond_ore"
+drop = "minecraft:diamond"
+drop_name = "діамантів"
+density = 3
+respawn_seconds = 300
+pvp = true
+quota = 0
+cost_currency = "diamond"
+cost_amount = 0
+pickaxe = "minecraft:netherite_pickaxe"
+
+# Продаж у шахтаря: предмет = [валюта, ціна за штуку]. Ціна 0 — не купувати.
+[sell]
+"minecraft:coal" = ["iron", 1]
+"minecraft:raw_copper" = ["iron", 1]
+"minecraft:raw_iron" = ["iron", 1]
+"minecraft:redstone" = ["iron", 1]
+"minecraft:raw_gold" = ["gold", 1]
+"minecraft:emerald" = ["gold", 1]
+"minecraft:diamond" = ["diamond", 1]
+
+# Зачарування шахтної кирки в шахтаря: ціна рівнів I, II, III як [валюта, кількість].
+# Удача: з блоку руди часом падає 2-4 штуки замість однієї (як у ванілі).
+[enchants]
+efficiency = [["iron", 64], ["iron", 192], ["gold", 32]]
+fortune = [["gold", 48], ["diamond", 32], ["diamond", 96]]
+
+# Події шахти. respawn — у скільки разів швидше відновлюється руда, ore — у скільки разів більше
+# руди тримає тунель під час події, drops — скільки предметів дає блок (краще 1, більше руди дає ore).
+# weight — як часто випадає, minutes — тривалість [від, до]. Після кожної події йде звичайна зміна.
+[[events]]
+id = "normal"
+name = "Звичайна зміна"
+respawn = 1.0
+drops = 1
+weight = 50
+minutes = [20, 30]
+
+[[events]]
+id = "vein"
+name = "Рудна жила"
+info = "руда відновлюється вдвічі швидше"
+respawn = 2.0
+drops = 1
+weight = 20
+minutes = [10, 15]
+
+[[events]]
+id = "rush"
+name = "Шахтарська лихоманка"
+info = "руди в шахті вдвічі більше"
+respawn = 1.0
+ore = 2.0
+drops = 1
+weight = 15
+minutes = [8, 12]
+
+[[events]]
+id = "jackpot"
+name = "Багатий пласт"
+info = "руди вдвічі більше, і вона відновлюється втричі швидше"
+respawn = 3.0
+ore = 2.0
+drops = 1
+weight = 5
+minutes = [5, 7]
