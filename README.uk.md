@@ -12,7 +12,7 @@
 - NPC шахтар-голем
 
 ## Встановлення
-1. Відкрийте **Releases** праворуч і завантажте **`endstone_mines-1.0.0-py3-none-any.whl`** з останнього релізу.
+1. Відкрийте **Releases** праворуч і завантажте **`endstone_mines-1.0.1-py3-none-any.whl`** з останнього релізу.
 2. Скопіюйте файл `.whl` у папку `plugins/` вашого сервера [Endstone](https://github.com/EndstoneMC/endstone).
 3. Перезапустіть сервер. У консолі має з’явитися `Enabling mines`.
 

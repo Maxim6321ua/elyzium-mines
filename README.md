@@ -12,7 +12,7 @@ Shared mine tunnel with ore zones, pickaxe upgrades, enchantments, events and a 
 - Golem miner NPC
 
 ## Installation
-1. Open **Releases** on the right and download **`endstone_mines-1.0.0-py3-none-any.whl`** from the latest release.
+1. Open **Releases** on the right and download **`endstone_mines-1.0.1-py3-none-any.whl`** from the latest release.
 2. Copy the `.whl` file into the `plugins/` folder of your [Endstone](https://github.com/EndstoneMC/endstone) server.
 3. Restart the server. In the console you should see `Enabling mines`.
 
