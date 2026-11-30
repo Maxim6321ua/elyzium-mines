@@ -970,7 +970,6 @@ class MinesLogic:
 
     def _drop(self, dimension, x: int, y: int, z: int, player: Player, stack) -> None:
         """Ore falls out of the block into the tunnel, on the side facing the miner."""
-        geom = self._geom
         air = None
         try:
             ploc = player.location
